@@ -1,6 +1,6 @@
 {
  "savedAt": "2026-11-29T08:17:40.249Z",
- "layoutT": 1795940255506,
+ "layoutT": 1795941448698,
  "order": [
   "p5",
   "live1",
@@ -44,7 +44,7 @@
   "as": 0,
   "n5": 0,
   "n7": 0,
-  "n8": 1,
+  "n8": 0,
   "n9": 0,
   "n12": 4,
   "n15": 1,
@@ -294,8 +294,8 @@
   },
   "n8": {
    "time": {
-    "v": "09:30",
-    "t": 1795940208307
+    "v": "10:00",
+    "t": 1795941448698
    },
    "publang": {
     "v": "both",
@@ -306,8 +306,8 @@
     "t": 1795940240426
    },
    "pubsnap": {
-    "v": "{\"kind\":\"carousel\",\"at\":\"2026-11-29T09:30\",\"media\":[\"p:carousels/n8/1.jpg\",\"p:carousels/n8/2.jpg\"],\"caption\":\"Hacer Pilates es darte cuenta de que el lado izquierdo y el derecho de tu cuerpo llevan viviendo vidas completamente diferentes. 🤍\\n\\nMándaselo a quien lo entienda.\\n\\nMuy pronto en Bastida ✨ Apúntate a nuestra lista de espera — enlace en la bio.\\n\\nPilates is realising your left side and right side have been living completely different lives. 🤍\\n\\nSend this to someone who gets it.\\n\\nComing soon to Bastida ✨ Join our waitlist — link in bio.\",\"ok\":true}",
-    "t": 1795940255517
+    "v": "{\"kind\":\"carousel\",\"at\":\"2026-11-29T10:00\",\"media\":[\"p:carousels/n8/pf-1.jpg\",\"p:carousels/n8/pf-2.jpg\"],\"caption\":\"Hacer Pilates es darte cuenta de que el lado izquierdo y el derecho de tu cuerpo llevan viviendo vidas completamente diferentes. 🤍\\n\\nMándaselo a quien lo entienda.\\n\\nMuy pronto en Bastida ✨ Apúntate a nuestra lista de espera — enlace en la bio.\\n\\nPilates is realising your left side and right side have been living completely different lives. 🤍\\n\\nSend this to someone who gets it.\\n\\nComing soon to Bastida ✨ Join our waitlist — link in bio.\",\"ok\":true}",
+    "t": 1795941448698
    },
    "iso": {
     "v": "2026-11-29",
