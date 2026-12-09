@@ -150,7 +150,17 @@ h1{font-family:var(--fd);font-weight:400;font-size:clamp(30px,4.6vw,42px);line-h
 .row .nt{color:var(--dim);font-size:13px;margin:0}
 .row .live{color:var(--clay)}
 
-/* archive */
+/* archive tab */
+.acards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-top:20px}
+.acard{background:var(--bg);border:1px solid var(--hair);border-radius:8px;overflow:hidden;display:grid;align-content:start}
+.acard img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.acard .ai{padding:10px 12px 12px;display:grid;gap:3px;min-width:0}
+.acard b{font-weight:500;font-size:13px;line-height:1.3}
+.acard span{font-size:11px;color:var(--dim)}
+.acard button{justify-self:start;margin-top:6px;font:inherit;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;background:none;border:0;border-bottom:1px solid var(--clay);color:var(--fg);cursor:pointer;padding:2px 0}
+.qarch{float:right;font:inherit;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;background:none;border:1px solid var(--hair);border-radius:99px;padding:6px 12px;color:var(--dim);cursor:pointer;margin-left:10px}
+.qarch:hover{border-color:var(--clay);color:var(--fg)}
+/* archive (old panel, unused) */
 #archive{padding:6px 18px 14px;border-top:1px solid var(--hair);background:var(--tint)}
 .archhd{font-size:11.5px;color:var(--dim);margin:8px 0 10px;line-height:1.5}
 .archlist{display:grid;gap:8px}
@@ -309,6 +319,7 @@ details.ghp[open]>summary{color:var(--fg)}
   <button id="tabFeed" aria-selected="true">Feed</button>
   <button id="tabCal" aria-selected="false">Calendar</button>
   <button id="tabStories" aria-selected="false">Stories</button>
+  <button id="tabArch" aria-selected="false">Archive</button>
 </div>
 <div class="wrap" id="viewFeed">
 
@@ -334,7 +345,6 @@ details.ghp[open]>summary{color:var(--fg)}
     <div class="tabs"><i>Publicaciones</i></div>
     <div class="grid" id="grid"></div>
     <div id="versions"></div>
-    <div id="archive" hidden></div>
     <div class="tools">
       <span class="hint">Drag to reorder · tap a post for its detail</span>
       <button id="copy">Copy link to this version</button>
@@ -353,6 +363,7 @@ details.ghp[open]>summary{color:var(--fg)}
 
 <div class="wrap cal" id="viewCal" hidden><div id="calbody"></div></div>
 <div class="wrap cal" id="viewStories" hidden><div id="storybody"></div></div>
+<div class="wrap cal" id="viewArch" hidden><div id="archbody"></div></div>
 <div class="sv" id="sv"><div class="fr" id="svfr"></div></div>
 
 <div class="lb" id="lb">
@@ -494,7 +505,7 @@ render();
 detail.addEventListener("click",e=>{
   const rm=e.target.closest("[data-remove]");
   if(rm){ const id=rm.dataset.remove, p=BY[id]; if(!hidden.includes(id))hidden.push(id);
-    let msg="Archived — bring it back from “Archived” under the grid";
+    let msg="Archived — safe in the Archive tab, bring it back anytime";
     if(p&&p.pubok==="yes"){ setField(p,"pubok",""); pubRefresh(p); saveEdits(); msg+=" (approval removed, so it will not post)"; }
     save(); render(); const left=shown(); showPost(left[left.length-1]||null); toast(msg); return; }
   const dv=e.target.closest("[data-delv]");
@@ -544,11 +555,12 @@ grid.addEventListener("pointercancel",()=>{dragId=null;moved=false;
 
 const AD={yes:["Yes — run it","adv-y"],test:["Test it first","adv-t"],no:["No — organic","adv-n"]};
 function showPost(id){
-  if(!id){detail.innerHTML='<p class="empty">No posts in the feed. Open “Archived” under the grid to bring some back.</p>';return}
+  if(!id){detail.innerHTML='<p class="empty">No posts in the feed. Open the Archive tab to bring some back.</p>';return}
   current=id; const p=BY[id];
   document.querySelectorAll(".t").forEach(n=>n.classList.toggle("sel",n.dataset.id===id));
   const ad=AD[p.ad]||AD.no;
   detail.innerHTML=`
+    <button type="button" class="qarch" data-remove="${p.id}" title="Take it out of the feed — it stays safe in the Archive tab">Archive</button>
     <p class="num">${p.n||"·"}</p>
     <p class="when" id="dWhen">${esc(p.date)} · ${esc(p.status||(p.live?"Published":"Scheduled"))}</p>
     <h2 id="dTitle">${esc(p.title||p.en.split("\n")[0])}</h2>
@@ -648,20 +660,26 @@ document.getElementById("savev").onclick=()=>{
   const v=getV(); v.unshift({name,ts:new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short"}),s:state()});
   setV(v.slice(0,20)); drawV(); toast("Saved “"+name+"”")};
 document.getElementById("restore").onclick=()=>{hidden=[];save();render();toast("All archived posts are back")};
-var archOpen=false;
 function drawArchive(){
-  const box=document.getElementById("archive"), btn=document.getElementById("archBtn"); if(!box||!btn)return;
   const list=order.filter(i=>hidden.includes(i)&&BY[i]);
-  btn.textContent="Archived ("+list.length+")";
-  box.hidden=!archOpen; if(!archOpen)return;
-  box.innerHTML=list.length
-    ?'<p class="archhd">Archived posts are out of your plan and the calendar, and nothing will post. Bring any back when you need it.</p><div class="archlist">'
-      +list.map(i=>{const p=BY[i];return '<div class="arch"><img src="'+esc(src(p))+'" alt=""><div><b>'+esc(p.title||(p.en||"").split("\n")[0])+'</b><span>'+esc(p.date||"")+'</span></div><button type="button" data-unarch="'+i+'">Bring back</button></div>'}).join("")+'</div>'
-    :'<p class="archhd">Nothing archived yet. Use “Archive this post” at the bottom of any post.</p>';
+  const btn=document.getElementById("archBtn"), tb=document.getElementById("tabArch");
+  if(btn)btn.textContent="Archived ("+list.length+")";
+  if(tb)tb.textContent="Archive"+(list.length?" ("+list.length+")":"");
+  const v=document.getElementById("viewArch"); if(v&&!v.hidden)drawArchTab();
 }
-document.getElementById("archBtn").onclick=()=>{archOpen=!archOpen;drawArchive()};
-document.getElementById("archive").addEventListener("click",e=>{const b=e.target.closest("[data-unarch]"); if(!b)return;
-  const id=b.dataset.unarch; hidden=hidden.filter(x=>x!==id); save(); render(); showPost(id); toast("Brought back — it is on your grid again")});
+function drawArchTab(){
+  const list=order.filter(i=>hidden.includes(i)&&BY[i]).reverse(), el=document.getElementById("archbody"); if(!el)return;
+  el.innerHTML='<div class="calhead"><p class="eyebrow">Bastida × Zero To Reel</p><h1>Archive</h1>'
+    +'<p class="lede">Posts you took out of the plan. They are safe here: nothing posts from the archive and they are not in the calendar. Bring any back when you need it.</p></div>'
+    +(list.length?'<div class="acards">'+list.map(i=>{const p=BY[i];
+        return '<div class="acard"><img src="'+esc(src(p))+'" alt=""><div class="ai"><b>'+esc(p.title||(p.en||"").split("\n")[0])+'</b>'
+          +'<span>'+esc(p.pillar||"")+(p.sub?" · "+esc(p.sub):"")+'</span><span>'+esc(p.date||"")+' · '+esc(p.fmt||"")+'</span>'
+          +'<button type="button" data-unarch="'+i+'">Bring back</button></div></div>'}).join("")+'</div>'
+      :'<p class="lede" style="margin-top:22px">Nothing archived yet. Tap <b>Archive</b> at the top of any post to put it here.</p>');
+}
+document.getElementById("archBtn").onclick=()=>tab("arch");
+document.getElementById("archbody").addEventListener("click",e=>{ const b=e.target.closest("[data-unarch]"); if(!b)return;
+  const id=b.dataset.unarch; hidden=hidden.filter(x=>x!==id); save(); render(); drawArchTab(); toast("Brought back — it is on your grid again")});
 document.getElementById("copy").onclick=()=>{
   const url=location.origin+location.pathname+toHash();
   const txt=url+"\n\nFeed order (last = most recent):\n"+
@@ -744,13 +762,13 @@ function drawCal(){
     tab(false); showPost(b.dataset.go);
     document.querySelector('.t[data-id="'+b.dataset.go+'"]')?.scrollIntoView({block:"center",behavior:"smooth"});};
 }
-const tF=document.getElementById("tabFeed"), tC=document.getElementById("tabCal"), tS=document.getElementById("tabStories");
+const tF=document.getElementById("tabFeed"), tC=document.getElementById("tabCal"), tS=document.getElementById("tabStories"), tA=document.getElementById("tabArch");
 function tab(v){ v=v===true?"cal":v===false?"feed":v;
-  tF.setAttribute("aria-selected",v==="feed"); tC.setAttribute("aria-selected",v==="cal"); tS.setAttribute("aria-selected",v==="stories");
+  tF.setAttribute("aria-selected",v==="feed"); tC.setAttribute("aria-selected",v==="cal"); tS.setAttribute("aria-selected",v==="stories"); tA.setAttribute("aria-selected",v==="arch");
   document.getElementById("viewFeed").hidden=v!=="feed"; document.getElementById("viewCal").hidden=v!=="cal";
-  document.getElementById("viewStories").hidden=v!=="stories";
-  if(v==="cal") drawCal(); if(v==="stories") drawStories(); }
-tF.onclick=()=>tab("feed"); tC.onclick=()=>tab("cal"); tS.onclick=()=>tab("stories");
+  document.getElementById("viewStories").hidden=v!=="stories"; document.getElementById("viewArch").hidden=v!=="arch";
+  if(v==="cal") drawCal(); if(v==="stories") drawStories(); if(v==="arch") drawArchTab(); }
+tF.onclick=()=>tab("feed"); tC.onclick=()=>tab("cal"); tS.onclick=()=>tab("stories"); tA.onclick=()=>tab("arch");
 
 drawV();
 showPost(shown()[shown().length-1]);
