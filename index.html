@@ -158,6 +158,8 @@ h1{font-family:var(--fd);font-weight:400;font-size:clamp(30px,4.6vw,42px);line-h
 .acard b{font-weight:500;font-size:13px;line-height:1.3}
 .acard span{font-size:11px;color:var(--dim)}
 .acard button{justify-self:start;margin-top:6px;font:inherit;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;background:none;border:0;border-bottom:1px solid var(--clay);color:var(--fg);cursor:pointer;padding:2px 0}
+.acard .adel{margin-left:14px;color:var(--dim);border-bottom-color:var(--hair)}
+.acard .adel:hover{color:#8d3b2f;border-bottom-color:#8d3b2f}
 .qarch{float:right;font:inherit;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;background:none;border:1px solid var(--hair);border-radius:99px;padding:6px 12px;color:var(--dim);cursor:pointer;margin-left:10px}
 .qarch:hover{border-color:var(--clay);color:var(--fg)}
 /* archive (old panel, unused) */
@@ -471,6 +473,10 @@ const vsrc=p=>{const m=MEDIA[p.id];if(m&&m.video&&URLS[m.video])return URLS[m.vi
 
 let order=POSTS.map(p=>p.id);
 let hidden=[];
+/* deleted for good: a list that survives restore/reset and is shared between devices */
+const GKEY="bastida.feed.gone.v1"; let GONE=[]; try{GONE=JSON.parse(localStorage.getItem(GKEY)||"[]")}catch(e){}
+const syncGone=()=>{GONE.forEach(i=>{if(BY[i]&&!hidden.includes(i))hidden.push(i)})};
+const saveGone=()=>{try{localStorage.setItem(GKEY,JSON.stringify(GONE))}catch(e){} autoPub()};
 function fromHash(){try{const m=location.hash.match(/s=([A-Za-z0-9\-_]+)/);if(!m)return null;
   return JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")))))}catch(e){return null}}
 function toHash(){const s=JSON.stringify(state());
@@ -480,9 +486,10 @@ function state(){const alts={};POSTS.forEach(q=>{if(q.alts)alts[q.id]=q.alt});re
 function apply(s){ if(!s)return;
   if(Array.isArray(s.order)){const k=s.order.filter(i=>BY[i]);POSTS.forEach(q=>{if(!k.includes(q.id)){const a=q.after?k.indexOf(q.after):-1;if(a>=0)k.splice(a+1,0,q.id);else k.push(q.id)}});order=k}
   if(s.alts) Object.entries(s.alts).forEach(([k,v])=>{if(BY[k]&&BY[k].alts&&BY[k].alts[v])BY[k].alt=v});
-  if(Array.isArray(s.hidden)) hidden=s.hidden.filter(i=>BY[i]); }
+  if(Array.isArray(s.hidden)) hidden=s.hidden.filter(i=>BY[i]); syncGone(); }
 apply(fromHash());
 if(!fromHash()){try{apply(JSON.parse(localStorage.getItem(KEY)||"null"))}catch(e){}}
+syncGone();
 function save(t){try{localStorage.setItem(KEY,JSON.stringify(Object.assign(state(),{t:t||Date.now()})))}catch(e){} autoPub()}
 const layoutT=()=>{try{return (JSON.parse(localStorage.getItem(KEY)||"{}")||{}).t||0}catch(e){return 0}};
 
@@ -503,6 +510,7 @@ render();
 
 /* A/B choice — updates the grid so you see it in context */
 detail.addEventListener("click",e=>{
+  const dl=e.target.closest("[data-delete]"); if(dl){ deletePost(dl.dataset.delete); return }
   const rm=e.target.closest("[data-remove]");
   if(rm){ const id=rm.dataset.remove, p=BY[id]; if(!hidden.includes(id))hidden.push(id);
     let msg="Archived — safe in the Archive tab, bring it back anytime";
@@ -588,7 +596,8 @@ function showPost(id){
     ${vsrc(p)?`<p style="margin:16px 0 0;font-size:12.5px;color:var(--dim)">Tap the tile to play the reel.</p>`:""}
     <div id="upz"></div>
     <p style="margin:22px 0 0;border-top:1px solid var(--hair);padding-top:14px">
-      <button class="danger" data-remove="${p.id}">Archive this post (you can bring it back)</button></p>`;
+      <button class="danger" data-remove="${p.id}">Archive this post (you can bring it back)</button>
+      <button class="danger" data-delete="${p.id}" style="margin-left:18px">Delete this post</button></p>`;
   drawUp(p); initCar();
 }
 
@@ -625,7 +634,7 @@ function initCar(){
 const VKEY="bastida.feed.versions.v1";
 const getV=()=>{try{return JSON.parse(localStorage.getItem(VKEY)||"[]")}catch(e){return[]}};
 const setV=v=>{try{localStorage.setItem(VKEY,JSON.stringify(v))}catch(e){} autoPub()};
-let SHAREDV=[];
+let SHAREDV=[], PUBKEYS=new Set();
 function allV(){
   return getV().map((x,i)=>Object.assign({},x,{k:"m"+i}))
     .concat(SHAREDV.map((x,i)=>Object.assign({},x,{k:"s"+i,shared:true})));
@@ -634,10 +643,10 @@ function drawV(){
   const v=allV(), el=document.getElementById("versions");
   if(!v.length){el.innerHTML="";return}
   const mine=v.filter(x=>!x.shared), sh=v.filter(x=>x.shared);
-  const opt=x=>'<option value="'+x.k+'">'+esc(x.name)+' · '+esc(x.ts)+'</option>';
+  const opt=x=>'<option value="'+x.k+'">'+(x.shared?'':(PUBKEYS.has(x.name+"|"+x.ts)?'✓ shared · ':'device only · '))+esc(x.name)+' · '+esc(x.ts)+'</option>';
   el.innerHTML='<div class="vh">Saved versions</div><div class="vrow">'
     +'<select id="vsel"><option value="">Pick a saved version…</option>'
-    +(mine.length?'<optgroup label="On this device">'+mine.map(opt).join("")+'</optgroup>':"")
+    +(mine.length?'<optgroup label="Saved here — ✓ means Bastida can see it">'+mine.map(opt).join("")+'</optgroup>':"")
     +(sh.length?'<optgroup label="Published — everyone sees these">'+sh.map(opt).join("")+'</optgroup>':"")
     +'</select>'
     +'<button type="button" data-vrest>Restore</button>'
@@ -658,27 +667,44 @@ document.getElementById("savev").onclick=()=>{
   const name=(window.prompt("Name this version","Version "+(getV().length+1))||"").trim();
   if(!name)return;
   const v=getV(); v.unshift({name,ts:new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short"}),s:state()});
-  setV(v.slice(0,20)); drawV(); toast("Saved “"+name+"”")};
-document.getElementById("restore").onclick=()=>{hidden=[];save();render();toast("All archived posts are back")};
+  setV(v.slice(0,20)); drawV(); confirmShared(name)};
+function confirmShared(name){
+  if(!ghToken()){ toast("Saved on THIS device only — Bastida can’t see “"+name+"” until you add your GitHub key (Publish to GitHub, bottom of the page)"); return }
+  toast("Saved — sharing “"+name+"” with Bastida…");
+  const t0=Date.now(), iv=setInterval(()=>{
+    if(LASTPUB&&new Date(LASTPUB).getTime()>=t0-500){ clearInterval(iv); toast("✓ Shared — Bastida can see “"+name+"” in about a minute") }
+    else if(Date.now()-t0>40000){ clearInterval(iv); toast("Saved here, but sharing did not finish — press “Publish to GitHub”") } },1000);
+}
+document.getElementById("restore").onclick=()=>{hidden=[];syncGone();save();render();toast("All archived posts are back")};
+function deletePost(id){
+  const p=BY[id]; if(!p)return;
+  if(!window.confirm("Delete “"+(p.title||(p.en||"").split("\n")[0])+"” for good?\n\nIt disappears from the feed, the calendar and the Archive. This cannot be undone from the app. (Use Archive instead if you might want it back.)"))return;
+  if(p.pubok==="yes"){ setField(p,"pubok",""); pubRefresh(p); saveEdits(); }
+  if(!GONE.includes(id))GONE.push(id); if(!hidden.includes(id))hidden.push(id);
+  saveGone(); save(); render();
+  if(!document.getElementById("viewFeed").hidden){ const l=shown(); showPost(l[l.length-1]||null) }
+  toast("Deleted for good");
+}
 function drawArchive(){
-  const list=order.filter(i=>hidden.includes(i)&&BY[i]);
+  const list=order.filter(i=>hidden.includes(i)&&BY[i]&&!GONE.includes(i));
   const btn=document.getElementById("archBtn"), tb=document.getElementById("tabArch");
   if(btn)btn.textContent="Archived ("+list.length+")";
   if(tb)tb.textContent="Archive"+(list.length?" ("+list.length+")":"");
   const v=document.getElementById("viewArch"); if(v&&!v.hidden)drawArchTab();
 }
 function drawArchTab(){
-  const list=order.filter(i=>hidden.includes(i)&&BY[i]).reverse(), el=document.getElementById("archbody"); if(!el)return;
+  const list=order.filter(i=>hidden.includes(i)&&BY[i]&&!GONE.includes(i)).reverse(), el=document.getElementById("archbody"); if(!el)return;
   el.innerHTML='<div class="calhead"><p class="eyebrow">Bastida × Zero To Reel</p><h1>Archive</h1>'
     +'<p class="lede">Posts you took out of the plan. They are safe here: nothing posts from the archive and they are not in the calendar. Bring any back when you need it.</p></div>'
     +(list.length?'<div class="acards">'+list.map(i=>{const p=BY[i];
         return '<div class="acard"><img src="'+esc(src(p))+'" alt=""><div class="ai"><b>'+esc(p.title||(p.en||"").split("\n")[0])+'</b>'
           +'<span>'+esc(p.pillar||"")+(p.sub?" · "+esc(p.sub):"")+'</span><span>'+esc(p.date||"")+' · '+esc(p.fmt||"")+'</span>'
-          +'<button type="button" data-unarch="'+i+'">Bring back</button></div></div>'}).join("")+'</div>'
+          +'<button type="button" data-unarch="'+i+'">Bring back</button><button type="button" class="adel" data-adel="'+i+'">Delete</button></div></div>'}).join("")+'</div>'
       :'<p class="lede" style="margin-top:22px">Nothing archived yet. Tap <b>Archive</b> at the top of any post to put it here.</p>');
 }
 document.getElementById("archBtn").onclick=()=>tab("arch");
-document.getElementById("archbody").addEventListener("click",e=>{ const b=e.target.closest("[data-unarch]"); if(!b)return;
+document.getElementById("archbody").addEventListener("click",e=>{ const x=e.target.closest("[data-adel]"); if(x){ deletePost(x.dataset.adel); return }
+  const b=e.target.closest("[data-unarch]"); if(!b)return;
   const id=b.dataset.unarch; hidden=hidden.filter(x=>x!==id); save(); render(); drawArchTab(); toast("Brought back — it is on your grid again")});
 document.getElementById("copy").onclick=()=>{
   const url=location.origin+location.pathname+toHash();
@@ -690,7 +716,7 @@ document.getElementById("copy").onclick=()=>{
      t.select();try{document.execCommand("copy");toast("Link copied")}catch(e){toast("Could not copy")}t.remove()});
 };
 document.getElementById("reset").onclick=()=>{
-  order=POSTS.map(p=>p.id); hidden=[]; POSTS.forEach(q=>{if(q.alts)q.alt=0}); save(); history.replaceState(null,'',location.pathname); render(); showPost(order[order.length-1]); toast('Reset to the original');
+  order=POSTS.map(p=>p.id); hidden=[]; syncGone(); POSTS.forEach(q=>{if(q.alts)q.alt=0}); save(); history.replaceState(null,'',location.pathname); render(); showPost(order[order.length-1]); toast('Reset to the original');
 };
 
 const lb=document.getElementById("lb"), vid=document.getElementById("vid");
@@ -929,6 +955,7 @@ function merge(d){
   QUIET++; try{ mergeIn(d) }finally{ QUIET-- } }
 function mergeIn(d){
   if(d.savedAt) LASTPUB=d.savedAt;
+  (Array.isArray(d.gone)?d.gone:[]).forEach(i=>{if(!GONE.includes(i))GONE.push(i)}); try{localStorage.setItem(GKEY,JSON.stringify(GONE))}catch(e){} syncGone();
   Object.assign(PATHS,d.paths||{});
   (d.extra||[]).forEach(q=>{if(q&&q.id&&!BY[q.id]){POSTS.push(q);BY[q.id]=q;if(!order.includes(q.id))order.push(q.id)}});
   saveExtra();
@@ -949,6 +976,7 @@ function mergeIn(d){
   if(d.order&&(d.layoutT||1)>layoutT()&&!fromHash()){ apply({order:d.order,hidden:d.hidden,alts:d.alts}); save(d.layoutT||1) }
   const key=v=>v.name+"|"+v.ts, seen=new Set(getV().map(key));
   SHAREDV=(Array.isArray(d.versions)?d.versions:[]).filter(v=>!seen.has(key(v)));
+  PUBKEYS=new Set((Array.isArray(d.versions)?d.versions:[]).map(key)); try{drawV()}catch(e){}
 }
 
 async function publish(btn){
@@ -975,9 +1003,9 @@ async function publish(btn){
     btn.textContent="Saving the arrangement…";
     const key=v=>v.name+"|"+v.ts, vs=getV().concat(SHAREDV).filter((v,i,a)=>a.findIndex(x=>key(x)===key(v))===i);
     const payload={savedAt:new Date().toISOString(),layoutT:layoutT()||Date.now(),order,hidden,
-      alts:state().alts, media:MEDIA, paths:PATHS, edits:EDITS, extra:POSTS.filter(isMine), stories:SEXTRA, versions:vs};
+      alts:state().alts, media:MEDIA, paths:PATHS, edits:EDITS, extra:POSTS.filter(isMine), stories:SEXTRA, versions:vs, gone:GONE};
     await ghPut("data/feed.json",btoa(unescape(encodeURIComponent(JSON.stringify(payload,null,1)))),"Save feed arrangement");
-    LASTPUB=payload.savedAt; drawLast();
+    LASTPUB=payload.savedAt; PUBKEYS=new Set(vs.map(key)); try{drawV()}catch(e){} drawLast();
     btn.textContent=was; btn.disabled=false; render(); showPost(current);
     toast("Saved to GitHub — on every device in about a minute");
   }catch(err){ btn.textContent=was; btn.disabled=false; toast("Not saved to GitHub: "+String(err.message||err)) }
