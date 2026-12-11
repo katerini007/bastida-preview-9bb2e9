@@ -45,7 +45,7 @@
   "hw": 0,
   "as": 0,
   "n5": 0,
-  "n7": 0,
+  "n7": 1,
   "n8": 0,
   "n9": 1,
   "n12": 4,
@@ -372,6 +372,32 @@
    "pubsnap": {
     "v": "{\"kind\":\"carousel\",\"at\":\"2026-12-10T17:32\",\"media\":[\"p:carousels/n20/1.jpg\",\"p:carousels/n20/2.jpg\",\"p:carousels/n20/3-v2.jpg\",\"p:carousels/n20/4.jpg\",\"p:carousels/n20/5.jpg\",\"p:carousels/n20/6.jpg\",\"p:carousels/n20/7.jpg\",\"p:carousels/n20/8.jpg\"],\"caption\":\"Nuevo capítulo de nuestro progreso 🤍\\n\\nEstamos creando nuestro propio aroma junto a @aromactiva, celebramos otra ilusión hecha realidad (¡nuestra colaboración con elvée!) y la lona ya está lista en Calle Adriático.\\n\\nPor dentro, poquito a poco, todo va tomando forma. Y ya estamos preparando nuestro evento de apertura del 9 de enero: acceso exclusivo por invitación o recomendación. 👀\\n\\nQueda mucho por hacer… ¡pero qué ganas de enseñároslo todo! Únete a la lista de espera — enlace en la bio.\\n\\nThe next chapter of our progress 🤍\\n\\nWe're creating our very own scent with @aromactiva, celebrating another dream come true (our collaboration with elvée!), and the banner is ready on Calle Adriático.\\n\\nInside, little by little, everything is coming together. And we're already planning our opening event on January 9: exclusive access by invitation or referral only. 👀\\n\\nStill so much to do… but we can't wait to show you everything! Join our waitlist — link in bio.\",\"ok\":true}",
     "t": 1796920353090
+   }
+  },
+  "n7": {
+   "iso": {
+    "v": "2026-12-11",
+    "t": 1796979138750
+   },
+   "date": {
+    "v": "Vie 11 Dic",
+    "t": 1796979138750
+   },
+   "time": {
+    "v": "11:00",
+    "t": 1796979138750
+   },
+   "publang": {
+    "v": "both",
+    "t": 1796979138750
+   },
+   "pubok": {
+    "v": "yes",
+    "t": 1796979138750
+   },
+   "pubsnap": {
+    "v": "{\"kind\":\"reel\",\"at\":\"2026-12-11T11:00\",\"media\":[\"p:video/n7.mp4\"],\"caption\":\"¿Por qué practicar Mat Sculpt? 🤍\\n\\n1. Combina la precisión del Pilates con más tonificación.\\n2. Más control. Más definición.\\n3. Tu postura perfecta.\\n\\nMuy pronto en Bastida. ✨\\n\\nApúntate a nuestra lista de espera — enlace en la bio.\\n\\nWhy practise Mat Sculpt? 🤍\\n\\n1. Pilates precision with more toning.\\n2. More control. More definition.\\n3. Your perfect posture.\\n\\nComing soon to Bastida. ✨\\n\\nJoin our waitlist — link in bio.\",\"ok\":true,\"cover\":\"p:covers/n7-2-reel.jpg\"}",
+    "t": 1796979138750
    }
   }
  },
