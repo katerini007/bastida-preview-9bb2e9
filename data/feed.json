@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-19T21:40:16.208Z",
+ "savedAt": "2026-12-19T21:40:48.000Z",
  "layoutT": 1797716411755,
  "order": [
   "p5",
@@ -467,8 +467,8 @@
   },
   "n22": {
    "pubsel": {
-    "v": "[\"p:covers/n22-v3-vogue.jpg\"]",
-    "t": 1797716316069
+    "v": "[\"p:covers/n22-v3-vogue.jpg\", \"p:covers/n22-v4-vogue.jpg\"]",
+    "t": 1797716448210
    },
    "es": {
     "v": "No quiere maquillaje. Quiere Pilates, Barre y Reformer. 🎀🤍\n\nPor suerte, en Bastida lo tenemos TODO. ✨\n\n¿Buscando un regalo de última hora? 🎁 Nuestras tarjetas regalo están disponibles desde solo 20 €.\n\nComenta NAVIDAD y te enviamos el enlace para conseguir la tuya. 🤎",
@@ -477,6 +477,34 @@
    "en": {
     "v": "She doesn't want makeup. She wants Pilates, Barre and Reformer. 🎀🤍\n\nLuckily, at Bastida, we have it ALL. ✨\n\nStill looking for a last-minute Christmas gift? 🎁 Our gift cards start at just €20.\n\nComment NAVIDAD and we'll send you the link to get yours. 🤎",
     "t": 1797716272171
+   },
+   "iso": {
+    "v": "2026-12-19",
+    "t": 1797716448210
+   },
+   "date": {
+    "v": "Sáb 19 Dic",
+    "t": 1797716448210
+   },
+   "time": {
+    "v": "22:40",
+    "t": 1797716448210
+   },
+   "publang": {
+    "v": "both",
+    "t": 1797716448210
+   },
+   "pubkind": {
+    "v": "carousel",
+    "t": 1797716448210
+   },
+   "pubok": {
+    "v": "yes",
+    "t": 1797716448210
+   },
+   "pubsnap": {
+    "v": "{\"kind\": \"carousel\", \"at\": \"2026-12-19T22:40\", \"media\": [\"p:covers/n22-v3-vogue.jpg\", \"p:covers/n22-v4-vogue.jpg\"], \"caption\": \"No quiere maquillaje. Quiere Pilates, Barre y Reformer. 🎀🤍\\n\\nPor suerte, en Bastida lo tenemos TODO. ✨\\n\\n¿Buscando un regalo de última hora? 🎁 Nuestras tarjetas regalo están disponibles desde solo 20 €.\\n\\nComenta NAVIDAD y te enviamos el enlace para conseguir la tuya. 🤎\\n\\nShe doesn't want makeup. She wants Pilates, Barre and Reformer. 🎀🤍\\n\\nLuckily, at Bastida, we have it ALL. ✨\\n\\nStill looking for a last-minute Christmas gift? 🎁 Our gift cards start at just €20.\\n\\nComment NAVIDAD and we'll send you the link to get yours. 🤎\", \"ok\": true}",
+    "t": 1797716448210
    }
   }
  },
