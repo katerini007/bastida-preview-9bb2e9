@@ -1,6 +1,6 @@
 {
- "savedAt": "2026-12-19T20:23:40.000Z",
- "layoutT": 1797711820775,
+ "savedAt": "2026-12-19T21:24:11.553Z",
+ "layoutT": 1797714076110,
  "order": [
   "p5",
   "live1",
@@ -25,16 +25,18 @@
   "r5",
   "n21",
   "n22",
+  "n5",
+  "n23",
+  "n24",
+  "n12",
   "n18",
   "n14",
-  "n12",
-  "n5",
   "n9",
   "n19",
   "n11",
   "n15",
-  "n17",
   "n13",
+  "n17",
   "n6",
   "n10",
   "p8"
@@ -42,7 +44,10 @@
  "hidden": [
   "p5",
   "p8",
-  "n14"
+  "n18",
+  "n14",
+  "n19",
+  "n9"
  ],
  "alts": {
   "p4": 0,
@@ -58,9 +63,9 @@
   "n14": 0,
   "n15": 1,
   "n18": 1,
-  "p5": 0,
+  "r5": 0,
   "n22": 0,
-  "r5": 0
+  "p5": 0
  },
  "media": {
   "n2": {
@@ -83,7 +88,8 @@
     }
    ],
    "video": "video_n2_1793295944530",
-   "gone": []
+   "gone": [],
+   "rep": {}
   },
   "n16": {
    "vars": [
@@ -93,7 +99,8 @@
     }
    ],
    "t": 1795467912854,
-   "gone": []
+   "gone": [],
+   "rep": {}
   },
   "n15": {
    "vars": [
@@ -134,7 +141,8 @@
    "gone": [
     "img_n15_1795467157439"
    ],
-   "img": "img_n15_1795467710994"
+   "img": "img_n15_1795467710994",
+   "rep": {}
   }
  },
  "paths": {
@@ -451,6 +459,12 @@
     "v": "{\"kind\":\"carousel\",\"at\":\"2026-12-14T15:44\",\"media\":[\"p:carousels/n21/v3-1.jpg\",\"p:carousels/n21/v3-2.jpg\",\"p:carousels/n21/v3-3.jpg\",\"p:carousels/n21/v3-4.jpg\",\"p:carousels/n21/v3-5.jpg\",\"p:carousels/n21/v3-6.jpg\",\"p:carousels/n21/v3-7.jpg\"],\"caption\":\"Save the date: 9 de enero de 2027 🤍\\n\\nTe invitamos al evento de apertura de Bastida, a las 11:00 en Calle Adriático 5-6, Jerez.\\n\\nTu invitación incluye una clase de Pilates (reformer o mat) en nuestro nuevo estudio, una exclusiva bolsa de bienvenida con sorpresas cuidadosamente seleccionadas de @kokaewoman y @elveebrand, y un delicioso brunch de @vitaminat.coffeebrunch para disfrutar juntas. 25 € por persona.\\n\\nAcceso solo por invitación o recomendación. Apúntate a la lista de espera (enlace en la bio) y serás de las primeras en recibir tu invitación. ✨\\n\\nSave the date: January 9, 2027 🤍\\n\\nYou're invited to the opening of Bastida, at 11:00 at Calle Adriático 5-6, Jerez.\\n\\nYour invitation includes a Pilates class (reformer or mat) in our new studio, an exclusive welcome bag with carefully chosen surprises from @kokaewoman and @elveebrand, and a delicious brunch from @vitaminat.coffeebrunch to enjoy together. €25 per person.\\n\\nAccess by invitation or referral only. Join the waitlist (link in bio) and be among the first to receive your invitation. ✨\",\"ok\":true}",
     "t": 1797259481748
    }
+  },
+  "n22": {
+   "pubsel": {
+    "v": "[]",
+    "t": 1797714090804
+   }
   }
  },
  "extra": [],
@@ -676,5 +690,11 @@
     ]
    }
   }
+ ],
+ "gone": [
+  "n18",
+  "n14",
+  "n19",
+  "n9"
  ]
 }
