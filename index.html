@@ -457,7 +457,14 @@ const BY={}; POSTS.forEach(p=>BY[p.id]=p);
 const isMine=p=>!!(p&&p.mine);
 /* auto-save to GitHub: any change, once a token is on this device, publishes a few seconds after you stop */
 let QUIET=0, AUTO=null, BUSY=false, AGAIN=false;
-function autoPub(){ if(QUIET)return; try{if(!ghToken())return}catch(e){return}
+/* a change that cannot reach GitHub must never be silent: say so until it is saved */
+function ghWarn(m){ let el=document.getElementById("ghwarn"); if(!m){ if(el)el.remove(); return }
+  if(!el){ el=document.createElement("button"); el.id="ghwarn"; el.type="button";
+    el.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;padding:12px 14px;border:1px solid #A4553F;background:#FBF6EC;color:#3D2F26;font:500 13px/1.45 system-ui,sans-serif;text-align:left;cursor:pointer;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.14)";
+    el.onclick=()=>{ const b=document.querySelector("details.ghp"); if(b){ b.open=true; b.scrollIntoView({behavior:"smooth",block:"center"}); const t=b.querySelector("#ghtok"); if(t)t.focus() } };
+    document.body.appendChild(el) }
+  el.textContent=m }
+function autoPub(){ if(QUIET)return; try{if(!ghToken()){ghWarn("Not saved to GitHub. This change is only on this device and will not show anywhere else. Tap here and paste your GitHub token once: after that everything saves by itself.");return}}catch(e){return}
   clearTimeout(AUTO); AUTO=setTimeout(async()=>{ if(BUSY){AGAIN=true;return}
     BUSY=true; await publish(null); BUSY=false; if(AGAIN){AGAIN=false;autoPub()} },4000) }
 function saveExtra(){try{localStorage.setItem(XKEY,JSON.stringify(POSTS.filter(isMine)))}catch(e){} autoPub()}
@@ -1050,8 +1057,8 @@ async function publish(btn){
     await ghPut("data/feed.json",btoa(unescape(encodeURIComponent(JSON.stringify(payload,null,1)))),"Save feed arrangement");
     LASTPUB=payload.savedAt; PUBKEYS=new Set(vs.map(key)); try{drawV()}catch(e){} drawLast();
     btn.textContent=was; btn.disabled=false; render(); showPost(current);
-    toast("Saved to GitHub — on every device in about a minute");
-  }catch(err){ btn.textContent=was; btn.disabled=false; toast("Not saved to GitHub: "+String(err.message||err)) }
+    toast("Saved to GitHub — on every device in about a minute"); ghWarn("");
+  }catch(err){ btn.textContent=was; btn.disabled=false; toast("Not saved to GitHub: "+String(err.message||err)); ghWarn("Not saved to GitHub ("+String(err.message||err).slice(0,60)+"). Your token may have expired. Tap here to paste a new one.") }
   finally{ QUIET-- }
 }
 
@@ -1089,7 +1096,7 @@ function drawLast(){const el=document.getElementById("ghlast"); if(!el)return;
   box.querySelector("#ghsave").onclick=()=>{
     const v=tk.value.trim(); if(!v){toast("Paste the token first");return}
     try{localStorage.setItem(TKEY,v)}catch(e){}
-    tk.value=""; tk.placeholder="Token saved on this device"; toast("Token saved on this device");
+    tk.value=""; tk.placeholder="Token saved on this device"; toast("Token saved on this device"); ghWarn(""); autoPub();
   };
   box.querySelector("#ghforget").onclick=()=>{
     try{localStorage.removeItem(TKEY)}catch(e){}
