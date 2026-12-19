@@ -1,6 +1,6 @@
 {
- "savedAt": "2026-12-19T21:37:57.085Z",
- "layoutT": 1797716122841,
+ "savedAt": "2026-12-19T21:38:10.737Z",
+ "layoutT": 1797716290333,
  "order": [
   "p5",
   "live1",
@@ -69,7 +69,7 @@
   "n15": 1,
   "n18": 1,
   "r5": 0,
-  "n22": 3,
+  "n22": 4,
   "p5": 0
  },
  "media": {
@@ -467,8 +467,8 @@
   },
   "n22": {
    "pubsel": {
-    "v": "[]",
-    "t": 1797714090804
+    "v": "[\"p:covers/n22-v3-vogue.jpg\"]",
+    "t": 1797716286247
    },
    "es": {
     "v": "No quiere maquillaje. Quiere Pilates, Barre y Reformer. 🎀🤍\n\nPor suerte, en Bastida lo tenemos TODO. ✨\n\n¿Buscando un regalo de última hora? 🎁 Nuestras tarjetas regalo están disponibles desde solo 20 €.\n\nComenta NAVIDAD y te enviamos el enlace para conseguir la tuya. 🤎",
