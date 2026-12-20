@@ -73,6 +73,11 @@ body{background:var(--tint);color:var(--fg);font-family:var(--fb);font-size:14px
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--bg);padding:2px;touch-action:none}
 .t{position:relative;aspect-ratio:4/5;border:0;padding:0;margin:0;overflow:hidden;background:var(--tint);
   cursor:grab;display:block;width:100%}
+.t .plancard{display:flex;flex-direction:column;gap:4px;width:100%;height:100%;padding:8px;box-sizing:border-box;text-align:left;border:1px dashed #b9a48c;background:#fffdf8;overflow:hidden;color:#3f342b}
+.t .plancard b{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#A6825F}
+.t .plancard em{font-style:normal;font-weight:600;font-size:12px;line-height:1.25}
+.t .plancard small{font-size:10.5px;line-height:1.3;color:#877b6e;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.t .plancard i{margin-top:auto;font-style:normal;font-size:9.5px;color:#a99d8f}
 .t img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .3s ease}
 .t:hover img{opacity:.9}
 .t .ic{position:absolute;top:7px;right:8px;font-size:10px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.45)}
@@ -435,13 +440,8 @@ const POSTS=[
  {id:"n21",iso:"2026-12-14",n:"26",img:"carousels/n21/v3-1.jpg",date:"Lun 14 Dic",fmt:"Carousel",pillar:"Prueba social",sub:"Community · Evento de apertura",goal:"Conversion",ad:"yes",adwhy:"The opening-event invitation: the one post with ad budget behind it. Waitlist first, invitation only. Saturday is the strongest day in Jerez and the invitation should go out about four weeks ahead. Test it as a short ad before committing budget.",title:"Opening event — 9 January 2027",es:"Save the date: 9 de enero de 2027 🤍\n\nTe invitamos al evento de apertura de Bastida, a las 11:00 en Calle Adriático 5-6, Jerez.\n\nTu invitación incluye una clase de Pilates (reformer o mat) en nuestro nuevo estudio, una exclusiva bolsa de bienvenida con sorpresas cuidadosamente seleccionadas de @kokaewoman y @elveebrand, y un delicioso brunch de @vitaminat.coffeebrunch para disfrutar juntas. 25 € por persona.\n\nAcceso solo por invitación o recomendación. Apúntate a la lista de espera (enlace en la bio) y serás de las primeras en recibir tu invitación. ✨",en:"Save the date: January 9, 2027 🤍\n\nYou're invited to the opening of Bastida, at 11:00 at Calle Adriático 5-6, Jerez.\n\nYour invitation includes a Pilates class (reformer or mat) in our new studio, an exclusive welcome bag with carefully chosen surprises from @kokaewoman and @elveebrand, and a delicious brunch from @vitaminat.coffeebrunch to enjoy together. €25 per person.\n\nAccess by invitation or referral only. Join the waitlist (link in bio) and be among the first to receive your invitation. ✨",warn:"",note:"Carrusel de 7 páginas: APERTURA 9.01.27 · save the date (español) · save the date (inglés) · qué incluye · sorteo · ubicación y hora · see you there. Pie de foto = borrador mío; se publica en español + inglés.",after:"n20",live:"https://www.instagram.com/p/Dg7s3znDjyN/",pubkind:"carousel",pubsel:"[\"p:carousels/n21/v3-1.jpg\", \"p:carousels/n21/v3-2.jpg\", \"p:carousels/n21/v3-3.jpg\", \"p:carousels/n21/v3-4.jpg\", \"p:carousels/n21/v3-5.jpg\", \"p:carousels/n21/v3-6.jpg\", \"p:carousels/n21/v3-7.jpg\"]",slides:[{"k": "img", "s": "carousels/n21/v3-1.jpg"}, {"k": "img", "s": "carousels/n21/v3-2.jpg"}, {"k": "img", "s": "carousels/n21/v3-3.jpg"}, {"k": "img", "s": "carousels/n21/v3-4.jpg"}, {"k": "img", "s": "carousels/n21/v3-5.jpg"}, {"k": "img", "s": "carousels/n21/v3-6.jpg"}, {"k": "img", "s": "carousels/n21/v3-7.jpg"}]},
  {id:"r5",live:"https://www.instagram.com/reel/Dg4iRokA7_w/",iso:"2026-12-13",n:"27",img:"covers/r5.jpg",date:"Dom 13 Dic",fmt:"Reel",pillar:"La casa",sub:"Build with us · Aroma + interior",goal:"Reach",ad:"no",adwhy:"Build-with-us storytelling: our own scent with Aromactiva, the interior taking shape, the 9 Jan opening event. Organic.",title:"Our own scent",es:"¿Crear nuestro propio aroma para un estudio de Pilates? Pues sí… ¡hasta en eso estamos pensando! Lo estamos creando junto a @aromactiva 🤍\n\nMientras seguimos esperando las puertas nuevas, el interior por fin está empezando a tomar forma. Todavía queda muchísimo por hacer, pero cada día se parece un poquito más a lo que imaginábamos.\n\nY ya estamos preparando algo MUY especial: ¡nuestro evento de apertura del 9 de enero! ✨\n\n¿Os imagináis cómo va a quedar Bastida? Apúntate a nuestra lista de espera, enlace en la bio.",en:"Creating our own scent for a Pilates studio? Yes… we're even thinking about that! We're making it with @aromactiva 🤍\n\nWhile we wait for the new doors, the inside of the studio is finally taking shape. There's still so much to do, but every day it looks a little more like we imagined.\n\nAnd we're preparing something VERY special: our opening event on 9 January! ✨\n\nCan you imagine how Bastida will look? Join our waitlist, link in bio.",note:"Storytelling reel 5 (V2 final, 37,8 s, voz de Jen). Portada: propio aroma. Pie de foto aprobado por Kat 13 Dic.",after:"n21",video:"video/reel5.mp4",reelcover:"covers/r5.jpg",pubkind:"reel",pubsel:"[\"p:video/reel5.mp4\"]",alt:0,alts:[{label:"Portada en Instagram",img:"covers/r5-ig.jpg"},{label:"Portada propio aroma",img:"covers/r5.jpg"}]},
  {id:"n22",live:"https://www.instagram.com/p/DhJUc8xmjZT/",after:"r5",n:"28",img:"covers/n22-v3.jpg",date:"Sáb 19 Dic",status:"Published",fmt:"Carousel",pillar:"¿Y si lo prueba…?",sub:"Offers · Regala Bastida",goal:"Conversion",ad:"no",adwhy:"Hero picture for the Regala Bastida Christmas gift card. Draft: Kat is choosing the version and will say how to publish.",title:"Regala Bastida — gift card picture",es:"",en:"",note:"Borrador. Seis versiones: v3, v4, v1 originales y las tres en estilo Vogue. Pie de foto pendiente de Kat.",alt:0,alts:[{label:"v3 · Tirando del lazo",img:"covers/n22-v3.jpg"},{label:"v4 · Riendo",img:"covers/n22-v4.jpg"},{label:"v1 · Tirando, de cerca",img:"covers/n22-v1.jpg"},{label:"v3 · Vogue (grano + flash)",img:"covers/n22-v3-vogue.jpg"},{label:"v4 · Vogue (grano + flash)",img:"covers/n22-v4-vogue.jpg"},{label:"v1 · Vogue (grano + flash)",img:"covers/n22-v1-vogue.jpg"}]},
- {id:"n25",after:"n22",n:"31",img:"covers/n22-v3-vogue.jpg",date:"Sin fecha",status:"Draft",fmt:"Photo",pillar:"¿Y si lo prueba…?",sub:"Offers · Regala Bastida",goal:"Conversion",ad:"no",adwhy:"Vogue flash and grain restyle of the gift picture. Draft for Kat to check.",title:"Regala Bastida — Vogue v3 (tug of war)",es:"",en:"",note:"Borrador. Pie de foto pendiente de Kat."},
- {id:"n26",after:"n25",n:"32",img:"covers/n22-v4-vogue.jpg",date:"Sin fecha",status:"Draft",fmt:"Photo",pillar:"¿Y si lo prueba…?",sub:"Offers · Regala Bastida",goal:"Conversion",ad:"no",adwhy:"Vogue flash and grain restyle of the gift picture. Draft for Kat to check.",title:"Regala Bastida — Vogue v4 (laughing)",es:"",en:"",note:"Borrador. Pie de foto pendiente de Kat."},
- {id:"n27",after:"n26",n:"33",img:"covers/n22-v1-vogue.jpg",date:"Sin fecha",status:"Draft",fmt:"Photo",pillar:"¿Y si lo prueba…?",sub:"Offers · Regala Bastida",goal:"Conversion",ad:"no",adwhy:"Vogue flash and grain restyle of the gift picture. Draft for Kat to check.",title:"Regala Bastida — Vogue v1 (close)",es:"",en:"",note:"Borrador. Pie de foto pendiente de Kat."},
- {id:"n23",after:"n22",n:"29",img:"covers/n23-cajas.jpg",date:"Sin fecha",status:"Draft",fmt:"Photo",pillar:"¿Y si lo prueba…?",sub:"Offers · Regala Bastida",goal:"Conversion",ad:"no",adwhy:"Gift boxes still life for the Regala Bastida gift card. Draft for Kat to check.",title:"Regala Bastida — gift boxes",es:"",en:"",note:"Borrador. Pie de foto pendiente de Kat."},
+ {id:"n23",after:"n22",n:"29",img:"covers/n23-cajas.jpg",iso:"2026-12-20",date:"Dom 20 Dic",status:"Draft",fmt:"Photo",pillar:"¿Y si lo prueba…?",sub:"Offers · Regala Bastida",goal:"Conversion",ad:"no",adwhy:"Gift boxes still life for the Regala Bastida gift card. Draft for Kat to check.",title:"Regala Bastida — gift boxes",es:"",en:"",note:"Gift card again, with the boxes. After Jen's video. Borrador. Pie de foto pendiente de Kat."},
  {id:"n24",after:"n23",n:"30",img:"covers/n24-set-nieve.jpg",date:"Sin fecha",status:"Draft",fmt:"Photo",pillar:"¿Y si lo prueba…?",sub:"Offers · Regala Bastida",goal:"Conversion",ad:"no",adwhy:"Cocoa set on snow, added by Kat for the Christmas gift campaign. Draft for Kat to check.",title:"Cocoa set in the snow",es:"",en:"",note:"Borrador. Pie de foto pendiente de Kat.",alt:0,alts:[{label:"Original (nieve)",img:"covers/n24-set-nieve.jpg"},{label:"A · Nieve cálida",img:"covers/n24-set-a-calida.jpg"},{label:"B · Blanco cálido suave",img:"covers/n24-set-b-boucle.jpg"}]},
- {id:"n28",after:"n24",n:"34",img:"covers/n24-set-a-calida.jpg",date:"Sin fecha",status:"Draft",fmt:"Photo",pillar:"¿Y si lo prueba…?",sub:"Offers · Regala Bastida",goal:"Conversion",ad:"no",adwhy:"Warmer version of the snow flat lay. Draft for Kat to check.",title:"Cocoa set — option A (warm snow)",es:"",en:"",note:"Borrador. Pie de foto pendiente de Kat."},
- {id:"n29",after:"n28",n:"35",img:"covers/n24-set-b-boucle.jpg",date:"Sin fecha",status:"Draft",fmt:"Photo",pillar:"¿Y si lo prueba…?",sub:"Offers · Regala Bastida",goal:"Conversion",ad:"no",adwhy:"Warmer, more minimal version of the snow flat lay. Draft for Kat to check.",title:"Cocoa set — option B (soft warm white)",es:"",en:"",note:"Borrador. Pie de foto pendiente de Kat."},
  {id:"p8",img:"covers/p8.jpg",date:"Sin fecha",fmt:"Photo",pillar:"La casa",sub:"ASMR",
   goal:"Reach",ad:"no",adwhy:"Atmosphere. Unscheduled — hold it for a slot that needs filling.",
   title:"Matcha and a wax seal.",
@@ -460,6 +460,34 @@ const MKEY="bastida.feed.media.v1", XKEY="bastida.feed.extra.v1";
 let MEDIA={}; try{MEDIA=JSON.parse(localStorage.getItem(MKEY)||"{}")}catch(e){}
 try{const x=JSON.parse(localStorage.getItem(XKEY)||"[]");
   if(Array.isArray(x))x.forEach(q=>{if(q&&q.id&&!POSTS.some(z=>z.id===q.id))POSTS.push(q)})}catch(e){}
+/* planned but not built yet: empty cards in the grid and calendar ("Off"/"Task"/"Prep" only in the calendar).
+   [date, type, title, detail]  — PUBLIC page: no competitor names or internal remarks here */
+const PLAN=[
+ ["2026-12-20","Video","Jen: video about Bastida",""],
+ ["2026-12-21","Carousel","All in one studio: you don't have to choose","Barre, Mat and Reformer. Prices and what each class is."],
+ ["2026-12-22","Reel","Storytelling or meet Elena: why Bastida","The vision: regular events, retreats, community, classes in English, every detail matters. Our own aroma and creams (show the selected bag with products for clients), water always there, maybe mint so it is nice and fresh. In summer: ice plunge and other special, fun things."],
+ ["2026-12-23","Reel","Barre or Mat? At Bastida you don't have to choose","Or storytelling / meet Elena. “One wants Barre, I want Mat, and I always go to two places…”"],
+ ["2026-12-24","Post","Happy Christmas Eve","A funny video (look up Pilates Christmas trends) or one picture."],
+ ["2026-12-25","Story","Merry Christmas","Story only, or a picture post."],
+ ["2026-12-26","Off","No posts",""],
+ ["2026-12-27","Post","Family throwback: the history of Bastida","An old picture. Optional: could be a day with no posts."],
+ ["2026-12-28","Post","MyLibi collab","Around here, to confirm."],
+ ["2027-01-02","Launch","Public launch of the offer: first 50 spots","To prepare in advance."],
+ ["2027-01-03","Reel","Bastida storytelling",""],
+ ["2027-01-04","Prep","Plan the run-up to the 9th and publish the monthly calendar",""],
+ ["2027-01-06","Task","Jen puts up our banners around Jerez","If possible. Banner design from us."],
+ ["2027-01-07","Video","Where we are: location video with Jen and Yas","Jen films."],
+ ["2027-01-07","Video","“Did you know”","Jen calls. Possible meet-up and filming with an influencer."],
+ ["2027-01-08","Video","Limited spots offer, with Yas",""],
+ ["2027-01-09","Launch","Opening day","Post lots of content. Get Jerez TV there."],
+ ["2027-01-10","Post","Members wall","Show how it looks: one more reason to choose Bastida."],
+ ["2027-01-14","Post","Announce the retreats","Thursday or Friday after the opening."]
+];
+const PLANDAY=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"], PLANMON={"12":"Dic","01":"Ene"};
+const inGrid=x=>!["Off","Task","Prep"].includes(x[1]);
+PLAN.filter(inGrid).forEach((x,i)=>{ const [iso,type,title,desc]=x, d=new Date(iso+"T12:00:00");
+  POSTS.push({id:"pl_"+iso.replace(/-/g,"")+"_"+i,plan:true,iso,date:PLANDAY[d.getDay()]+" "+d.getDate()+" "+PLANMON[iso.slice(5,7)],
+    status:"Planned",fmt:type,pillar:"To decide",sub:"Plan",goal:"—",ad:"no",adwhy:desc||"From the plan.",desc,img:"",title,es:"",en:""}); });
 const BY={}; POSTS.forEach(p=>BY[p.id]=p);
 const isMine=p=>!!(p&&p.mine);
 /* auto-save to GitHub: any change, once a token is on this device, publishes a few seconds after you stop */
@@ -518,11 +546,13 @@ let current=null;
 function render(){
   grid.innerHTML=[...shown()].reverse().map(id=>{const p=BY[id];
     return `<button class="t" data-id="${id}" aria-label="${p.en.replace(/"/g,'&quot;')}">
-      <img src="${src(p)}" alt="" draggable="false">
+      ${p.plan&&/placeholder/.test(src(p))
+        ?`<span class="plancard"><b>${p.date}</b><em>${p.title}</em>${p.desc?`<small>${p.desc}</small>`:""}<i>${p.fmt} · planned</i></span>`
+        :`<img src="${src(p)}" alt="" draggable="false">`}
       <span class="ic">${ICON[p.fmt]||(p.slides?"❏":"")}</span>
       ${vsrc(p)?'<span class="play"><span>▶</span></span>':""}
     </button>`}).join("");
-  document.getElementById("np").textContent=order.filter(i=>!hidden.includes(i)).length;
+  document.getElementById("np").textContent=order.filter(i=>!hidden.includes(i)&&!(BY[i]||{}).plan).length;
   if(typeof drawArchive==="function")drawArchive();
 }
 render();
@@ -805,30 +835,6 @@ function slotFor(wd,friCount){
   if(wd===6) return CAL.sun;                         // domingo
   return null;
 }
-/* planned but not built yet: shown in the calendar only, never in the grid, never posted.
-   [date, type, title, detail]  — PUBLIC page: no competitor names or internal remarks here */
-const PLAN=[
- ["2026-12-20","Video","Jen: video about Bastida",""],
- ["2026-12-20","Post","Gift card again, with the boxes","After Jen's video."],
- ["2026-12-21","Carousel","All in one studio: you don't have to choose","Barre, Mat and Reformer. Prices and what each class is."],
- ["2026-12-22","Reel","Storytelling or meet Elena: why Bastida","The vision: regular events, retreats, community, classes in English, every detail matters. Our own aroma and creams (show the selected bag with products for clients), water always there, maybe mint so it is nice and fresh. In summer: ice plunge and other special, fun things."],
- ["2026-12-23","Reel","Barre or Mat? At Bastida you don't have to choose","Or storytelling / meet Elena. “One wants Barre, I want Mat, and I always go to two places…”"],
- ["2026-12-24","Post","Happy Christmas Eve","A funny video (look up Pilates Christmas trends) or one picture."],
- ["2026-12-25","Story","Merry Christmas","Story only, or a picture post."],
- ["2026-12-26","Off","No posts",""],
- ["2026-12-27","Post","Family throwback: the history of Bastida","An old picture. Optional: could be a day with no posts."],
- ["2026-12-28","Post","MyLibi collab","Around here, to confirm."],
- ["2027-01-02","Launch","Public launch of the offer: first 50 spots","To prepare in advance."],
- ["2027-01-03","Reel","Bastida storytelling",""],
- ["2027-01-04","Prep","Plan the run-up to the 9th and publish the monthly calendar",""],
- ["2027-01-06","Task","Jen puts up our banners around Jerez","If possible. Banner design from us."],
- ["2027-01-07","Video","Where we are: location video with Jen and Yas","Jen films."],
- ["2027-01-07","Video","“Did you know”","Jen calls. Possible meet-up and filming with an influencer."],
- ["2027-01-08","Video","Limited spots offer, with Yas",""],
- ["2027-01-09","Launch","Opening day","Post lots of content. Get Jerez TV there."],
- ["2027-01-10","Post","Members wall","Show how it looks: one more reason to choose Bastida."],
- ["2027-01-14","Post","Announce the retreats","Thursday or Friday after the opening."]
-];
 function drawCal(){
   const start=new Date(2026,9,12), end=new Date(2027,0,17), today=new Date();
   const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -843,7 +849,7 @@ function drawCal(){
     for(let i=0;i<7;i++){
       const d=new Date(cur); d.setDate(cur.getDate()+i);
       const wd=(d.getDay()+6)%7, inR=d>=start&&d<=end;
-      const planned=byDate[iso(d)]||[], ideas=PLAN.filter(x=>x[0]===iso(d));
+      const planned=byDate[iso(d)]||[], ideas=PLAN.filter(x=>x[0]===iso(d)&&!inGrid(x));
       const t=d.toDateString()===today.toDateString();
       out+='<div class="day'+(planned.length||ideas.length?" plan":" off")+(t?" today":"")+'">'+
         '<div class="d">'+DN[wd]+' <b>'+d.getDate()+'</b> '+MN[d.getMonth()]+'</div>';
@@ -880,7 +886,7 @@ function tab(v){ v=v===true?"cal":v===false?"feed":v;
 tF.onclick=()=>tab("feed"); tC.onclick=()=>tab("cal"); tS.onclick=()=>tab("stories"); tA.onclick=()=>tab("arch");
 
 drawV();
-showPost(shown()[shown().length-1]);
+showPost(shown().filter(i=>!BY[i].plan).pop());
 
 /* ================= media uploads + my own posts ================= */
 const GH={owner:"katerini007",repo:"bastida-preview-9bb2e9",branch:"main"};
