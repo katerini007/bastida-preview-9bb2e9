@@ -805,23 +805,47 @@ function slotFor(wd,friCount){
   if(wd===6) return CAL.sun;                         // domingo
   return null;
 }
+/* planned but not built yet: shown in the calendar only, never in the grid, never posted.
+   [date, type, title, detail]  — PUBLIC page: no competitor names or internal remarks here */
+const PLAN=[
+ ["2026-12-20","Video","Jen: video about Bastida",""],
+ ["2026-12-20","Post","Gift card again, with the boxes","After Jen's video."],
+ ["2026-12-21","Carousel","All in one studio: you don't have to choose","Barre, Mat and Reformer. Prices and what each class is."],
+ ["2026-12-22","Reel","Storytelling or meet Elena: why Bastida","The vision: regular events, retreats, community, classes in English, every detail matters. Our own aroma and creams (show the selected bag with products for clients), water always there, maybe mint so it is nice and fresh. In summer: ice plunge and other special, fun things."],
+ ["2026-12-23","Reel","Barre or Mat? At Bastida you don't have to choose","Or storytelling / meet Elena. “One wants Barre, I want Mat, and I always go to two places…”"],
+ ["2026-12-24","Post","Happy Christmas Eve","A funny video (look up Pilates Christmas trends) or one picture."],
+ ["2026-12-25","Story","Merry Christmas","Story only, or a picture post."],
+ ["2026-12-26","Off","No posts",""],
+ ["2026-12-27","Post","Family throwback: the history of Bastida","An old picture. Optional: could be a day with no posts."],
+ ["2026-12-28","Post","MyLibi collab","Around here, to confirm."],
+ ["2027-01-02","Launch","Public launch of the offer: first 50 spots","To prepare in advance."],
+ ["2027-01-03","Reel","Bastida storytelling",""],
+ ["2027-01-04","Prep","Plan the run-up to the 9th and publish the monthly calendar",""],
+ ["2027-01-06","Task","Jen puts up our banners around Jerez","If possible. Banner design from us."],
+ ["2027-01-07","Video","Where we are: location video with Jen and Yas","Jen films."],
+ ["2027-01-07","Video","“Did you know”","Jen calls. Possible meet-up and filming with an influencer."],
+ ["2027-01-08","Video","Limited spots offer, with Yas",""],
+ ["2027-01-09","Launch","Opening day","Post lots of content. Get Jerez TV there."],
+ ["2027-01-10","Post","Members wall","Show how it looks: one more reason to choose Bastida."],
+ ["2027-01-14","Post","Announce the retreats","Thursday or Friday after the opening."]
+];
 function drawCal(){
-  const start=new Date(2026,9,12), end=new Date(2026,11,31), today=new Date();
+  const start=new Date(2026,9,12), end=new Date(2027,0,17), today=new Date();
   const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
   const byDate={}; POSTS.forEach(q=>{ if(q.iso&&!hidden.includes(q.id))(byDate[q.iso]=byDate[q.iso]||[]).push(q); });
   const ADM={yes:"🔥 ad",test:"🧪 test",no:""};
   let out="";
   out+='<div class="calhead"><p class="eyebrow">Bastida × Zero To Reel</p><h1>Calendar</h1>'+
-       '<p class="lede">12 October → 31 December. Only what is scheduled.</p></div>';
+       '<p class="lede">12 October → 17 January. Dashed boxes are the plan, not made yet.</p></div>';
   let cur=new Date(start);
   while(cur<=end){
     out+='<div class="wklab">Semana del '+cur.getDate()+' '+MN[cur.getMonth()]+'</div><div class="days">';
     for(let i=0;i<7;i++){
       const d=new Date(cur); d.setDate(cur.getDate()+i);
       const wd=(d.getDay()+6)%7, inR=d>=start&&d<=end;
-      const planned=byDate[iso(d)]||[];
+      const planned=byDate[iso(d)]||[], ideas=PLAN.filter(x=>x[0]===iso(d));
       const t=d.toDateString()===today.toDateString();
-      out+='<div class="day'+(planned.length?" plan":" off")+(t?" today":"")+'">'+
+      out+='<div class="day'+(planned.length||ideas.length?" plan":" off")+(t?" today":"")+'">'+
         '<div class="d">'+DN[wd]+' <b>'+d.getDate()+'</b> '+MN[d.getMonth()]+'</div>';
       if(planned.length){
         out+=planned.map(q=>{
@@ -833,6 +857,9 @@ function drawCal(){
             '<span class="fmt">'+q.fmt+' · '+q.sub+(ADM[q.ad]?' · '+ADM[q.ad]:'')+'</span></button>';
         }).join("");
       }
+      out+=ideas.map(x=>'<div style="border:1px dashed #b9a48c;border-radius:8px;padding:6px 8px;margin-top:6px">'+
+        '<span class="slot" style="display:block">'+x[2]+'</span><span class="fmt" style="display:block">'+x[1]+' · planned</span>'+
+        (x[3]?'<span class="fmt" style="display:block;margin-top:3px">'+x[3]+'</span>':'')+'</div>').join("");
       out+='</div>';
     }
     out+='</div>';
