@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-20T16:56:56.609Z",
+ "savedAt": "2026-12-20T21:57:38.763Z",
  "layoutT": 1797785812106,
  "order": [
   "p5",
@@ -25,9 +25,6 @@
   "r5",
   "n21",
   "n22",
-  "n26",
-  "n27",
-  "n28",
   "n23",
   "n5",
   "n18",
@@ -35,8 +32,6 @@
   "n9",
   "n19",
   "n12",
-  "n25",
-  "n29",
   "n11",
   "n15",
   "n13",
@@ -44,7 +39,23 @@
   "n6",
   "n24",
   "n10",
-  "p8"
+  "p8",
+  "pl_20261220_0",
+  "pl_20261221_1",
+  "pl_20261222_2",
+  "pl_20261223_3",
+  "pl_20261224_4",
+  "pl_20261225_5",
+  "pl_20261227_6",
+  "pl_20261228_7",
+  "pl_20270102_8",
+  "pl_20270103_9",
+  "pl_20270107_10",
+  "pl_20270107_11",
+  "pl_20270108_12",
+  "pl_20270109_13",
+  "pl_20270110_14",
+  "pl_20270114_15"
  ],
  "hidden": [
   "p5",
@@ -57,9 +68,7 @@
   "n17",
   "n10",
   "n13",
-  "n15",
-  "n26",
-  "n27"
+  "n15"
  ],
  "alts": {
   "p4": 0,
@@ -513,6 +522,16 @@
    "pubsnap": {
     "v": "{\"kind\": \"carousel\", \"at\": \"2026-12-19T22:40\", \"media\": [\"p:covers/n22-v3-vogue.jpg\", \"p:covers/n22-v4-vogue.jpg\"], \"caption\": \"No quiere maquillaje. Quiere Pilates, Barre y Reformer. 🎀🤍\\n\\nPor suerte, en Bastida lo tenemos TODO. ✨\\n\\n¿Buscando un regalo de última hora? 🎁 Nuestras tarjetas regalo están disponibles desde solo 20 €.\\n\\nComenta NAVIDAD y te enviamos el enlace para conseguir la tuya. 🤎\\n\\nShe doesn't want makeup. She wants Pilates, Barre and Reformer. 🎀🤍\\n\\nLuckily, at Bastida, we have it ALL. ✨\\n\\nStill looking for a last-minute Christmas gift? 🎁 Our gift cards start at just €20.\\n\\nComment NAVIDAD and we'll send you the link to get yours. 🤎\", \"ok\": true}",
     "t": 1797716448210
+   }
+  },
+  "n23": {
+   "iso": {
+    "v": "2026-12-21",
+    "t": 1797803853383
+   },
+   "date": {
+    "v": "Lun 21 Dic",
+    "t": 1797803853383
    }
   }
  },
