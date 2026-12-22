@@ -494,6 +494,9 @@ const inGrid=x=>!["Off","Task","Prep"].includes(x[1]);
 PLAN.filter(inGrid).forEach((x,i)=>{ const [iso,type,title,desc]=x, d=new Date(iso+"T12:00:00");
   POSTS.push({id:"pl_"+iso.replace(/-/g,"")+"_"+i,plan:true,iso,date:PLANDAY[d.getDay()]+" "+d.getDate()+" "+PLANMON[iso.slice(5,7)],
     status:"Planned",fmt:type,pillar:"To decide",sub:"Plan",goal:"—",ad:"no",adwhy:desc||"From the plan.",desc,img:"",title,es:"",en:""}); });
+/* plan slots that are now built: the slot keeps its id, so the saved order still places it */
+const BUILT=[{iso:"2026-12-21",fmt:"Carousel",set:{plan:false,status:"Draft",img:"carousels/elige-tu-clase/1.jpg",slides:[{"k":"img","s":"carousels/elige-tu-clase/1.jpg"},{"k":"img","s":"carousels/elige-tu-clase/2.jpg"},{"k":"img","s":"carousels/elige-tu-clase/3.jpg"},{"k":"img","s":"carousels/elige-tu-clase/4.jpg"},{"k":"img","s":"carousels/elige-tu-clase/5.jpg"},{"k":"img","s":"carousels/elige-tu-clase/6.jpg"},{"k":"img","s":"carousels/elige-tu-clase/7.jpg"}],pillar:"¿Y si lo prueba…?",sub:"Offers · Clases y precios",goal:"Reach",title:"Elige tu clase: con Bastida lo tienes todo",adwhy:"The classes in one carousel: Reformer, Pilates Mat, Barre and Ballet, with first prices and how to book.",note:"Borrador. Diapositiva 6: confirmar con Jen el nombre «Mixto (Reformer + todas)» y los precios antes de publicar. Pie de foto pendiente de Kat."}}];
+BUILT.forEach(b=>{const p=POSTS.find(q=>q.plan&&q.iso===b.iso&&q.fmt===b.fmt); if(p)Object.assign(p,b.set)});
 const BY={}; POSTS.forEach(p=>BY[p.id]=p);
 const isMine=p=>!!(p&&p.mine);
 /* auto-save to GitHub: any change, once a token is on this device, publishes a few seconds after you stop */
