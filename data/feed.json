@@ -545,6 +545,32 @@
     "v": "{\"kind\":\"reel\",\"at\":\"2026-12-21T12:00\",\"media\":[],\"caption\":\"Our first Bastida event sold out in less than 48 hours. 👀\\n\\nAnd we haven't even opened our doors yet!\\n\\nGive her the chance to discover Jerez's new Pilates & Barre community. 🎀\\n\\nGift cards from €12. Comment NAVIDAD to get yours. 🤎\",\"ok\":false}",
     "t": 1797803885448
    }
+  },
+  "pl_20261221_1": {
+   "iso": {
+    "v": "2026-12-23",
+    "t": 1798028718160
+   },
+   "date": {
+    "v": "Mié 23 Dic",
+    "t": 1798028718160
+   },
+   "time": {
+    "v": "13:27",
+    "t": 1798028718160
+   },
+   "pubkind": {
+    "v": "carousel",
+    "t": 1798028718160
+   },
+   "pubok": {
+    "v": "yes",
+    "t": 1798028718160
+   },
+   "pubsnap": {
+    "v": "{\"kind\":\"carousel\",\"at\":\"2026-12-23T13:27\",\"media\":[\"p:carousels/elige-tu-clase-final/1.jpg\",\"p:carousels/elige-tu-clase-final/2.jpg\",\"p:carousels/elige-tu-clase-final/3.jpg\",\"p:carousels/elige-tu-clase-final/4.jpg\",\"p:carousels/elige-tu-clase-final/5.jpg\",\"p:carousels/elige-tu-clase-final/6.jpg\",\"p:carousels/elige-tu-clase-final/7.jpg\"],\"caption\":\"¿Reformer o Mat? ¿Barre o Ballet?\\nNo tienes que elegir. 🤍\\n\\nEste año el propósito no es \\\"hacer más ejercicio\\\". Es encontrar la clase a la que quieres volver.\\n\\nCuatro formas de moverte, un solo estudio en Jerez. Empezamos el 11 de enero.\\n\\nComenta RESERVA y te enviamos el enlace.\\n\\nReformer or Mat? Barre or Ballet? You don't have to choose. Four ways to move, one studio in Jerez. We start 11 January. Comment RESERVA and we'll send you the link.\\n\\n#pilatesjerez #reformerpilates #barre #jerezdelafrontera\",\"ok\":true}",
+    "t": 1798028718160
+   }
   }
  },
  "extra": [],
